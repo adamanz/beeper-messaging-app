@@ -31,12 +31,12 @@ class SendBlueMessenger {
     try {
       console.log(`Sending message to ${options.to}...`);
       
-      const response = await this.client.send_message({
+      const response = await this.client.messages.send({
         number: options.to,
         content: options.message,
+        from_number: process.env.SENDBLUE_FROM_NUMBER || '+16562524906', // Your number
         media_url: options.mediaUrl,
-        status_callback: options.statusCallback,
-        send_style: 'invisible'
+        status_callback: options.statusCallback
       });
 
       console.log('Message sent successfully!');
@@ -52,11 +52,10 @@ class SendBlueMessenger {
     try {
       console.log(`Sending group message to ${options.numbers.length} recipients...`);
       
-      const response = await this.client.send_group_message({
-        numbers: options.numbers,
-        content: options.message,
-        media_url: options.mediaUrl,
-        send_style: 'invisible'
+      const response = await this.client.groups.send({
+        to: options.numbers,
+        body: options.message,
+        media_url: options.mediaUrl
       });
 
       console.log('Group message sent successfully!');
@@ -70,7 +69,7 @@ class SendBlueMessenger {
 
   async getMessageStatus(messageId: string) {
     try {
-      const response = await this.client.get_message(messageId);
+      const response = await this.client.messages.getStatus(messageId);
       console.log('Message status:', response);
       return response;
     } catch (error) {
@@ -81,8 +80,8 @@ class SendBlueMessenger {
 
   async typingIndicator(phoneNumber: string) {
     try {
-      await this.client.typing_indicator({
-        number: phoneNumber
+      await this.client.typingIndicators.send({
+        to: phoneNumber
       });
       console.log('Typing indicator sent');
     } catch (error) {
@@ -93,8 +92,8 @@ class SendBlueMessenger {
 
   async getContactInfo(phoneNumber: string) {
     try {
-      const response = await this.client.get_contact({
-        number: phoneNumber
+      const response = await this.client.lookups.send({
+        to: phoneNumber
       });
       console.log('Contact info:', response);
       return response;
