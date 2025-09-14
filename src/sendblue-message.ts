@@ -21,7 +21,10 @@ class SendBlueMessenger {
       throw new Error('SENDBLUE_API_KEY and SENDBLUE_API_SECRET must be set in .env file');
     }
 
-    this.client = new Sendblue(apiKey, apiSecret);
+    this.client = new Sendblue({ 
+      apiKey: apiKey,
+      apiSecret: apiSecret 
+    });
   }
 
   async sendMessage(options: SendBlueMessageOptions) {
