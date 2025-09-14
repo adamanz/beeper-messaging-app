@@ -1,0 +1,32 @@
+{
+  "name": "beeper-messaging-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx src/send-message.ts",
+    "list": "tsx src/send-message.ts list",
+    "send": "tsx src/send-message.ts send",
+    "search": "tsx src/send-message.ts search",
+    "build": "tsc",
+    "start": "node dist/send-message.js",
+    "sendblue": "tsx src/sendblue-message.ts",
+    "sendblue:send": "tsx src/sendblue-message.ts send",
+    "sendblue:group": "tsx src/sendblue-message.ts group",
+    "sendblue:status": "tsx src/sendblue-message.ts status",
+    "sendblue:contact": "tsx src/sendblue-message.ts contact",
+    "sendblue:typing": "tsx src/sendblue-message.ts typing"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@beeper/desktop-api": "^0.1.4",
+    "@types/node": "^24.4.0",
+    "dotenv": "^17.2.2",
+    "sendblue": "^2.0.1",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}
